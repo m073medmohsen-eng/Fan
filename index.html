@@ -1,0 +1,481 @@
+
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #0A0E1A;
+      background-image: 
+        radial-gradient(circle at 25% 25%, #1a2332 0%, transparent 50%),
+        radial-gradient(circle at 75% 75%, #2d1b69 0%, transparent 50%);
+      min-height: 100vh;
+      padding: 20px;
+      color: #E2E8F0;
+      position: relative;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: url('data:image/svg+xml,<svg width="60" height="60" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"><g fill="none" fill-rule="evenodd"><g fill="%23ffffff" fill-opacity="0.02"><circle cx="7" cy="7" r="1"/></g></svg>');
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .content {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* **Header** */
+    .header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .header h1 {
+      font-size: 2.8rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      background: linear-gradient(135deg, #64FFDA 0%, #1DE9B6 50%, #00BCD4 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: -0.02em;
+    }
+
+    .header .subtitle {
+      font-size: 1rem;
+      color: #94A3B8;
+      font-weight: 400;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    /* **Table Container** */
+    .table-container {
+      background: rgba(15, 23, 42, 0.8);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(51, 65, 85, 0.3);
+      border-radius: 16px;
+      padding: 32px;
+      box-shadow: 
+        0 20px 25px -5px rgba(0, 0, 0, 0.1),
+        0 10px 10px -5px rgba(0, 0, 0, 0.04),
+        inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      overflow: hidden;
+      max-width: 100%;
+      margin: 0 auto;
+    }
+
+    /* **Table Header Info** */
+    .table-header {
+      margin-bottom: 24px;
+      border-bottom: 1px solid rgba(51, 65, 85, 0.3);
+      padding-bottom: 20px;
+    }
+
+    .table-title {
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: #F1F5F9;
+      margin-bottom: 4px;
+    }
+
+    .table-description {
+      font-size: 0.875rem;
+      color: #64748B;
+    }
+
+    /* **Table Wrapper for Scroll** */
+    .table-wrapper {
+      overflow-x: auto;
+      border-radius: 12px;
+      background: rgba(30, 41, 59, 0.4);
+      border: 1px solid rgba(51, 65, 85, 0.2);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 1400px;
+    }
+
+    th {
+      background: linear-gradient(135deg, #1E293B 0%, #334155 100%);
+      color: #F8FAFC;
+      padding: 16px 12px;
+      text-align: center;
+      font-weight: 600;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      border-bottom: 2px solid #00D4AA;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    th:first-child {
+      text-align: left;
+      padding-left: 20px;
+    }
+
+    td {
+      padding: 14px 12px;
+      text-align: center;
+      border-bottom: 1px solid rgba(51, 65, 85, 0.2);
+      font-size: 13px;
+      font-weight: 400;
+      transition: all 0.2s ease;
+      color: #CBD5E1;
+    }
+
+    td:first-child {
+      text-align: left;
+      padding-left: 20px;
+      font-weight: 500;
+      color: #F1F5F9;
+    }
+
+    tbody tr {
+      transition: all 0.3s ease;
+      background: rgba(30, 41, 59, 0.3);
+    }
+
+    tbody tr:nth-child(even) {
+      background: rgba(51, 65, 85, 0.2);
+    }
+
+    tbody tr:hover {
+      background: linear-gradient(90deg, rgba(0, 212, 170, 0.1), rgba(29, 233, 182, 0.05));
+      transform: translateX(4px);
+      border-left: 3px solid #00D4AA;
+    }
+
+    /* **Position Styling** */
+    td:nth-child(2) {
+      font-weight: 500;
+      color: #00D4AA;
+      text-transform: uppercase;
+      font-size: 11px;
+      letter-spacing: 0.5px;
+    }
+
+    /* **Goals & Assists Highlighting** */
+    td:nth-child(4), /* Goals */
+    td:nth-child(9) { /* Assists */
+      font-weight: 600;
+      color: #10B981;
+    }
+
+    /* **Cards Highlighting** */
+    td:nth-child(21) { /* Yellow Cards */
+      font-weight: 600;
+      color: #F59E0B;
+    }
+
+    td:nth-child(22) { /* Red Cards */
+      font-weight: 600;
+      color: #EF4444;
+    }
+
+    /* **xG & xA Stats** */
+    td:nth-child(8), /* xG */
+    td:nth-child(10) { /* xA */
+      font-weight: 500;
+      color: #06B6D4;
+    }
+
+    /* **Loading State** */
+    .loading {
+      text-align: center;
+      padding: 60px;
+      color: #00D4AA;
+      font-size: 16px;
+      font-weight: 500;
+    }
+
+    .spinner {
+      width: 40px;
+      height: 40px;
+      border: 3px solid rgba(0, 212, 170, 0.1);
+      border-top: 3px solid #00D4AA;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin: 24px auto;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    /* **Error State** */
+    .error-state {
+      text-align: center;
+      padding: 40px;
+      color: #EF4444;
+      font-size: 16px;
+      font-weight: 500;
+    }
+
+    .error-state::before {
+      content: '⚠';
+      display: block;
+      font-size: 2rem;
+      margin-bottom: 16px;
+    }
+
+    /* **Responsive Design** */
+    @media (max-width: 1024px) {
+      .table-container {
+        padding: 24px;
+      }
+      
+      table {
+        min-width: 1200px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      body {
+        padding: 12px;
+      }
+
+      .header h1 {
+        font-size: 2.2rem;
+      }
+
+      .table-container {
+        padding: 20px;
+      }
+
+      th, td {
+        padding: 10px 8px;
+        font-size: 11px;
+      }
+
+      td:first-child,
+      th:first-child {
+        padding-left: 12px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .header h1 {
+        font-size: 1.8rem;
+      }
+
+      .table-container {
+        padding: 16px;
+      }
+
+      th, td {
+        padding: 8px 6px;
+        font-size: 10px;
+      }
+    }
+
+    /* **Custom Scrollbar** */
+    .table-wrapper::-webkit-scrollbar {
+      height: 8px;
+    }
+
+    .table-wrapper::-webkit-scrollbar-track {
+      background: rgba(51, 65, 85, 0.3);
+      border-radius: 4px;
+    }
+
+    .table-wrapper::-webkit-scrollbar-thumb {
+      background: linear-gradient(90deg, #00D4AA, #1DE9B6);
+      border-radius: 4px;
+    }
+
+    .table-wrapper::-webkit-scrollbar-thumb:hover {
+      background: linear-gradient(90deg, #1DE9B6, #00BCD4);
+    }
+
+    /* **Performance Indicators** */
+    .stat-high {
+      color: #10B981 !important;
+      font-weight: 600;
+    }
+
+    .stat-medium {
+      color: #F59E0B !important;
+      font-weight: 500;
+    }
+
+    .stat-low {
+      color: #6B7280 !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="content">
+    <!-- **Header Section** -->
+    <div class="header">
+     
+      <h1>FanTactics Analysis</h1>
+    </div>
+
+    <!-- **Table Container** -->
+    <div class="table-container">
+      <div class="table-header">
+        <div class="table-title">Player Performance Statistics</div>
+        <div class="table-description">Comprehensive match analytics and performance metrics</div>
+      </div>
+
+      <div class="loading" id="loadingState">
+        <div class="spinner"></div>
+        Fetching match data...
+      </div>
+
+      <div class="table-wrapper" id="tableWrapper" style="display: none;">
+        <table id="playersTable">
+          <thead>
+            <tr>
+              <th>Player Name</th>
+              <th>Pos</th>
+              <th>Mins</th>
+              <th>Goals</th>
+              <th>Shots</th>
+              <th>On Target</th>
+              <th>Blocked</th>
+              <th>xG</th>
+              <th>Assists</th>
+              <th>xA</th>
+              <th>Key Passes</th>
+              <th>Passes</th>
+              <th>Pass Acc.</th>
+              <th>Dribbles</th>
+              <th>Touches</th>
+              <th>Tackles</th>
+              <th>Intercept.</th>
+              <th>Recoveries</th>
+              <th>Duels Won</th>
+              <th>Fouls</th>
+              <th>YC</th>
+              <th>RC</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // API URL for the match
+    const apiUrl = "https://api.sofascore.com/api/v1/event/14025038/lineups";
+
+    // Show loading state
+    function showLoading() {
+      document.getElementById('loadingState').style.display = 'block';
+      document.getElementById('tableWrapper').style.display = 'none';
+    }
+
+    // Hide loading state
+    function hideLoading() {
+      document.getElementById('loadingState').style.display = 'none';
+      document.getElementById('tableWrapper').style.display = 'block';
+    }
+
+    // Add performance classes based on stats
+    function getPerformanceClass(value, type) {
+      if (!value || value === 0) return 'stat-low';
+      
+      switch(type) {
+        case 'goals':
+          return value >= 2 ? 'stat-high' : value >= 1 ? 'stat-medium' : 'stat-low';
+        case 'assists':
+          return value >= 2 ? 'stat-high' : value >= 1 ? 'stat-medium' : 'stat-low';
+        case 'passes':
+          return value >= 50 ? 'stat-high' : value >= 25 ? 'stat-medium' : 'stat-low';
+        default:
+          return '';
+      }
+    }
+
+    // Fetch data and display
+    fetch(apiUrl)
+      .then(res => {
+        if (!res.ok) throw new Error('Network response was not ok');
+        return res.json();
+      })
+      .then(data => {
+        const tableBody = document.querySelector("#playersTable tbody");
+
+        // Gather players from both teams
+        const allPlayers = [
+          ...data.home.players,
+          ...data.away.players
+        ];
+
+        // Clear any existing content
+        tableBody.innerHTML = '';
+
+        // Add each player to the table
+        allPlayers.forEach(p => {
+          const s = p.statistics || {};
+          const row = document.createElement('tr');
+          
+          row.innerHTML = `
+            <td>${p.player.name}</td>
+            <td>${p.position || "-"}</td>
+            <td>${s.minutes || 0}</td>
+            <td class="${getPerformanceClass(s.goals, 'goals')}">${s.goals || 0}</td>
+            <td>${s.shots || 0}</td>
+            <td>${s.shotsOnTarget || 0}</td>
+            <td>${s.shotsBlocked || 0}</td>
+            <td>${s.expectedGoals ? s.expectedGoals.toFixed(2) : '0.00'}</td>
+            <td class="${getPerformanceClass(s.assists, 'assists')}">${s.assists || 0}</td>
+            <td>${s.expectedAssists ? s.expectedAssists.toFixed(2) : '0.00'}</td>
+            <td>${s.keyPasses || 0}</td>
+            <td class="${getPerformanceClass(s.passes, 'passes')}">${s.passes || 0}</td>
+            <td>${s.accuratePasses || 0}</td>
+            <td>${s.dribbles || 0}</td>
+            <td>${s.touches || 0}</td>
+            <td>${s.tacklesWon || 0}</td>
+            <td>${s.interceptions || 0}</td>
+            <td>${s.recoveries || 0}</td>
+            <td>${s.duelsWon || 0}</td>
+            <td>${s.fouls || 0}</td>
+            <td>${s.yellowCards || 0}</td>
+            <td>${s.redCards || 0}</td>
+          `;
+          
+          tableBody.appendChild(row);
+        });
+
+        // Hide loading and show table
+        hideLoading();
+      })
+      .catch(err => {
+        console.error('Error fetching data:', err);
+        document.getElementById('loadingState').innerHTML = `
+          <div class="error-state">
+            Failed to load match data. Please try again later.
+          </div>
+        `;
+      });
+  </script>
+</body>
+</html>
+
